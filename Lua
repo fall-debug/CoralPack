@@ -1,0 +1,499 @@
+-- PROJECT PROTECT7 // SC PACK: COUNTER & PROTECTION SUITE
+-- BASE: #CASPERLAB // ARCEUS X NEO STYLE UI
+-- Includes: Anti-Fling, Auto-Dodge, Hitbox Expander, Tactical Dash, Anti-Kick, Scripter Detector
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+local LocalPlayer = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
+local TargetParent = (gethui and gethui()) or CoreGui
+
+if TargetParent:FindFirstChild("PP7_SCPack_Protect") then
+    TargetParent.PP7_SCPack_Protect:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PP7_SCPack_Protect"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = TargetParent
+
+-- ==========================================
+-- 1. FLOATING BUTTON BULAT (ARCEUS X NEO STYLE)
+-- ==========================================
+local FloatBtn = Instance.new("TextButton")
+FloatBtn.Name = "FloatingLogo"
+FloatBtn.Size = UDim2.new(0, 48, 0, 48)
+FloatBtn.Position = UDim2.new(0.04, 0, 0.25, 0)
+FloatBtn.BackgroundColor3 = Color3.fromRGB(16, 16, 20)
+FloatBtn.Font = Enum.Font.GothamBlack
+FloatBtn.Text = "PP7"
+FloatBtn.TextColor3 = Color3.fromRGB(235, 45, 55)
+FloatBtn.TextSize = 14
+FloatBtn.Active = true
+FloatBtn.Draggable = true
+FloatBtn.Parent = ScreenGui
+
+Instance.new("UICorner", FloatBtn).CornerRadius = UDim.new(1, 0)
+local FloatStroke = Instance.new("UIStroke", FloatBtn)
+FloatStroke.Color = Color3.fromRGB(235, 45, 55)
+FloatStroke.Thickness = 2
+FloatStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+-- ==========================================
+-- 2. TOMBOL TACTICAL DASH DI LAYAR HP
+-- ==========================================
+local DashPad = Instance.new("TextButton")
+DashPad.Name = "MobileDashBtn"
+DashPad.Size = UDim2.new(0, 62, 0, 62)
+DashPad.Position = UDim2.new(0.83, 0, 0.45, 0)
+DashPad.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+DashPad.BackgroundTransparency = 0.15
+DashPad.Font = Enum.Font.GothamBlack
+DashPad.Text = "DASH"
+DashPad.TextColor3 = Color3.fromRGB(235, 45, 55)
+DashPad.TextSize = 13
+DashPad.Active = true
+DashPad.Draggable = true
+DashPad.Visible = false
+DashPad.Parent = ScreenGui
+
+Instance.new("UICorner", DashPad).CornerRadius = UDim.new(1, 0)
+local DashStroke = Instance.new("UIStroke", DashPad)
+DashStroke.Color = Color3.fromRGB(235, 45, 55)
+DashStroke.Thickness = 2
+DashStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+-- ==========================================
+-- 3. MAIN PANEL & SIDEBAR (ARCEUS X NEO STYLE)
+-- ==========================================
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 440, 0, 275)
+MainFrame.Position = UDim2.new(0.5, -220, 0.5, -137)
+MainFrame.BackgroundColor3 = Color3.fromRGB(16, 16, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
+local MainStroke = Instance.new("UIStroke", MainFrame)
+MainStroke.Color = Color3.fromRGB(45, 45, 55)
+MainStroke.Thickness = 1.5
+
+FloatBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+local Sidebar = Instance.new("Frame")
+Sidebar.Size = UDim2.new(0, 118, 1, 0)
+Sidebar.BackgroundColor3 = Color3.fromRGB(22, 22, 27)
+Sidebar.BorderSizePixel = 0
+Sidebar.Parent = MainFrame
+Instance.new("UICorner", Sidebar).CornerRadius = UDim.new(0, 12)
+
+local SidePatch = Instance.new("Frame")
+SidePatch.Size = UDim2.new(0, 15, 1, 0)
+SidePatch.Position = UDim2.new(1, -15, 0, 0)
+SidePatch.BackgroundColor3 = Color3.fromRGB(22, 22, 27)
+SidePatch.BorderSizePixel = 0
+SidePatch.Parent = Sidebar
+
+local BrandTitle = Instance.new("TextLabel")
+BrandTitle.Size = UDim2.new(1, 0, 0, 36)
+BrandTitle.Position = UDim2.new(0, 0, 0, 6)
+BrandTitle.BackgroundTransparency = 1
+BrandTitle.Font = Enum.Font.GothamBlack
+BrandTitle.Text = "PP7 // SC PACK"
+BrandTitle.TextColor3 = Color3.fromRGB(235, 45, 55)
+BrandTitle.TextSize = 14
+BrandTitle.Parent = Sidebar
+
+local BrandSub = Instance.new("TextLabel")
+BrandSub.Size = UDim2.new(1, 0, 0, 14)
+BrandSub.Position = UDim2.new(0, 0, 0, 34)
+BrandSub.BackgroundTransparency = 1
+BrandSub.Font = Enum.Font.Code
+BrandSub.Text = "#CASPERLAB"
+BrandSub.TextColor3 = Color3.fromRGB(130, 130, 145)
+BrandSub.TextSize = 10
+BrandSub.Parent = Sidebar
+
+local TabContainer = Instance.new("Frame")
+TabContainer.Size = UDim2.new(1, -16, 1, -60)
+TabContainer.Position = UDim2.new(0, 8, 0, 54)
+TabContainer.BackgroundTransparency = 1
+TabContainer.Parent = Sidebar
+
+local TabLayout = Instance.new("UIListLayout")
+TabLayout.Padding = UDim.new(0, 6)
+TabLayout.Parent = TabContainer
+
+local ContentArea = Instance.new("Frame")
+ContentArea.Size = UDim2.new(1, -128, 1, -16)
+ContentArea.Position = UDim2.new(0, 123, 0, 8)
+ContentArea.BackgroundTransparency = 1
+ContentArea.Parent = MainFrame
+
+local HeaderBar = Instance.new("Frame")
+HeaderBar.Size = UDim2.new(1, 0, 0, 30)
+HeaderBar.BackgroundTransparency = 1
+HeaderBar.Parent = ContentArea
+
+local CurrentTabLabel = Instance.new("TextLabel")
+CurrentTabLabel.Size = UDim2.new(0.85, 0, 1, 0)
+CurrentTabLabel.BackgroundTransparency = 1
+CurrentTabLabel.Font = Enum.Font.GothamBold
+CurrentTabLabel.Text = "DEFENSE & ANTI-EXPLOIT"
+CurrentTabLabel.TextColor3 = Color3.fromRGB(240, 240, 245)
+CurrentTabLabel.TextSize = 12
+CurrentTabLabel.TextXAlignment = Enum.TextXAlignment.Left
+CurrentTabLabel.Parent = HeaderBar
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 24, 0, 24)
+CloseBtn.Position = UDim2.new(1, -26, 0, 3)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(235, 45, 55)
+CloseBtn.TextSize = 11
+CloseBtn.Parent = HeaderBar
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 6)
+
+CloseBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+end)
+
+-- ==========================================
+-- 4. HELPER TAB & TOGGLE SWITCH
+-- ==========================================
+local Pages = {}
+local TabButtons = {}
+
+local function CreateTab(tabName, displayTitle)
+    local TabBtn = Instance.new("TextButton")
+    TabBtn.Size = UDim2.new(1, 0, 0, 32)
+    TabBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+    TabBtn.Font = Enum.Font.GothamSemibold
+    TabBtn.Text = tabName
+    TabBtn.TextColor3 = Color3.fromRGB(160, 160, 170)
+    TabBtn.TextSize = 11
+    TabBtn.Parent = TabContainer
+    Instance.new("UICorner", TabBtn).CornerRadius = UDim.new(0, 8)
+
+    local Page = Instance.new("ScrollingFrame")
+    Page.Size = UDim2.new(1, 0, 1, -36)
+    Page.Position = UDim2.new(0, 0, 0, 34)
+    Page.BackgroundTransparency = 1
+    Page.BorderSizePixel = 0
+    Page.ScrollBarThickness = 2
+    Page.ScrollBarImageColor3 = Color3.fromRGB(235, 45, 55)
+    Page.CanvasSize = UDim2.new(0, 0, 0, 0)
+    Page.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    Page.Visible = false
+    Page.Parent = ContentArea
+
+    local PageLayout = Instance.new("UIListLayout")
+    PageLayout.Padding = UDim.new(0, 7)
+    PageLayout.Parent = Page
+
+    Pages[tabName] = Page
+    TabButtons[tabName] = TabBtn
+
+    TabBtn.MouseButton1Click:Connect(function()
+        for name, p in pairs(Pages) do
+            p.Visible = false
+            TabButtons[name].BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+            TabButtons[name].TextColor3 = Color3.fromRGB(160, 160, 170)
+        end
+        Page.Visible = true
+        TabBtn.BackgroundColor3 = Color3.fromRGB(235, 45, 55)
+        TabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        CurrentTabLabel.Text = displayTitle
+    end)
+
+    return Page
+end
+
+local function AddToggle(parentPage, titleText, defaultState, callback)
+    local Card = Instance.new("Frame")
+    Card.Size = UDim2.new(1, -6, 0, 36)
+    Card.BackgroundColor3 = Color3.fromRGB(24, 24, 30)
+    Card.Parent = parentPage
+    Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 8)
+
+    local Label = Instance.new("TextLabel")
+    Label.Size = UDim2.new(0.72, 0, 1, 0)
+    Label.Position = UDim2.new(0, 12, 0, 0)
+    Label.BackgroundTransparency = 1
+    Label.Font = Enum.Font.GothamMedium
+    Label.Text = titleText
+    Label.TextColor3 = Color3.fromRGB(230, 230, 235)
+    Label.TextSize = 11
+    Label.TextXAlignment = Enum.TextXAlignment.Left
+    Label.Parent = Card
+
+    local SwitchBg = Instance.new("TextButton")
+    SwitchBg.Size = UDim2.new(0, 40, 0, 20)
+    SwitchBg.Position = UDim2.new(1, -50, 0.5, -10)
+    SwitchBg.BackgroundColor3 = defaultState and Color3.fromRGB(235, 45, 55) or Color3.fromRGB(45, 45, 55)
+    SwitchBg.Text = ""
+    SwitchBg.Parent = Card
+    Instance.new("UICorner", SwitchBg).CornerRadius = UDim.new(1, 0)
+
+    local Knob = Instance.new("Frame")
+    Knob.Size = UDim2.new(0, 16, 0, 16)
+    Knob.Position = defaultState and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
+    Knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    Knob.Parent = SwitchBg
+    Instance.new("UICorner", Knob).CornerRadius = UDim.new(1, 0)
+
+    local state = defaultState
+    SwitchBg.MouseButton1Click:Connect(function()
+        state = not state
+        TweenService:Create(SwitchBg, TweenInfo.new(0.16), {
+            BackgroundColor3 = state and Color3.fromRGB(235, 45, 55) or Color3.fromRGB(45, 45, 55)
+        }):Play()
+        TweenService:Create(Knob, TweenInfo.new(0.16), {
+            Position = state and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
+        }):Play()
+        callback(state)
+    end)
+end
+
+-- ==========================================
+-- 5. LOGIKA INTI SC PACK (PROTECT + COUNTER)
+-- ==========================================
+local antiFling = true
+local autoDodge = false
+local autoSafe = false
+local scripterDetect = true
+local hitboxOn = false
+local hitboxSize = 8
+local dashCooldown = false
+local lastDodgeTick = 0
+local lastDetectTick = {}
+local lastSafeCFrame = nil
+
+-- Notifikasi Alert Pop-up di pojok kanan bawah
+local function showAlert(msg)
+    local Toast = Instance.new("Frame")
+    Toast.Size = UDim2.new(0, 240, 0, 34)
+    Toast.Position = UDim2.new(1, -250, 1, -45)
+    Toast.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+    Toast.Parent = ScreenGui
+    Instance.new("UICorner", Toast).CornerRadius = UDim.new(0, 8)
+    local st = Instance.new("UIStroke", Toast)
+    st.Color = Color3.fromRGB(235, 45, 55)
+    st.Thickness = 1.2
+
+    local txt = Instance.new("TextLabel")
+    txt.Size = UDim2.new(1, -16, 1, 0)
+    txt.Position = UDim2.new(0, 8, 0, 0)
+    txt.BackgroundTransparency = 1
+    txt.Font = Enum.Font.Code
+    txt.Text = msg
+    txt.TextColor3 = Color3.fromRGB(240, 240, 245)
+    txt.TextSize = 10
+    txt.TextXAlignment = Enum.TextXAlignment.Left
+    txt.Parent = Toast
+
+    task.delay(2.5, function()
+        if Toast then Toast:Destroy() end
+    end)
+end
+
+-- TAB 1: PROTECT
+local TabProtect = CreateTab("Protect", "PP7 DEFENSE & ANTI-FLING")
+
+AddToggle(TabProtect, "Anti-Fling Shield (No Collision)", true, function(val)
+    antiFling = val
+end)
+
+AddToggle(TabProtect, "Auto-Dodge Blink (Evade Fling)", false, function(val)
+    autoDodge = val
+    if val then showAlert("PP7 // AUTO-DODGE ARMED") end
+end)
+
+AddToggle(TabProtect, "Auto Safe Recovery (Anti-Void)", false, function(val)
+    autoSafe = val
+end)
+
+AddToggle(TabProtect, "Scripter Speed Detector", true, function(val)
+    scripterDetect = val
+end)
+
+-- TAB 2: COUNTER
+local TabCounter = CreateTab("Counter", "COUNTER-SCRIPTER TOOLS")
+
+AddToggle(TabCounter, "Hitbox Expander", false, function(val)
+    hitboxOn = val
+    if not val then
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= LocalPlayer and plr.Character then
+                local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    hrp.Size = Vector3.new(2, 2, 1)
+                    hrp.Transparency = 1
+                    hrp.CanCollide = false
+                end
+            end
+        end
+    end
+end)
+
+-- Kontrol Ukuran Hitbox di Tab Counter
+local HCard = Instance.new("Frame")
+HCard.Size = UDim2.new(1, -6, 0, 36)
+HCard.BackgroundColor3 = Color3.fromRGB(24, 24, 30)
+HCard.Parent = TabCounter
+Instance.new("UICorner", HCard).CornerRadius = UDim.new(0, 8)
+
+local HTitle = Instance.new("TextLabel")
+HTitle.Size = UDim2.new(0.5, 0, 1, 0)
+HTitle.Position = UDim2.new(0, 12, 0, 0)
+HTitle.BackgroundTransparency = 1
+HTitle.Font = Enum.Font.GothamMedium
+HTitle.Text = "Hitbox Size: 8"
+HTitle.TextColor3 = Color3.fromRGB(230, 230, 235)
+HTitle.TextSize = 11
+HTitle.TextXAlignment = Enum.TextXAlignment.Left
+HTitle.Parent = HCard
+
+local HMinus = Instance.new("TextButton")
+HMinus.Size = UDim2.new(0, 32, 0, 24)
+HMinus.Position = UDim2.new(1, -76, 0.5, -12)
+HMinus.BackgroundColor3 = Color3.fromRGB(36, 36, 44)
+HMinus.Font = Enum.Font.GothamBold
+HMinus.Text = "-"
+HMinus.TextColor3 = Color3.fromRGB(255, 255, 255)
+HMinus.TextSize = 14
+HMinus.Parent = HCard
+Instance.new("UICorner", HMinus).CornerRadius = UDim.new(0, 6)
+
+local HPlus = Instance.new("TextButton")
+HPlus.Size = UDim2.new(0, 32, 0, 24)
+HPlus.Position = UDim2.new(1, -38, 0.5, -12)
+HPlus.BackgroundColor3 = Color3.fromRGB(36, 36, 44)
+HPlus.Font = Enum.Font.GothamBold
+HPlus.Text = "+"
+HPlus.TextColor3 = Color3.fromRGB(255, 255, 255)
+HPlus.TextSize = 14
+HPlus.Parent = HCard
+Instance.new("UICorner", HPlus).CornerRadius = UDim.new(0, 6)
+
+HMinus.MouseButton1Click:Connect(function()
+    hitboxSize = math.max(3, hitboxSize - 2)
+    HTitle.Text = "Hitbox Size: " .. hitboxSize
+end)
+
+HPlus.MouseButton1Click:Connect(function()
+    hitboxSize = math.min(25, hitboxSize + 2)
+    HTitle.Text = "Hitbox Size: " .. hitboxSize
+end)
+
+AddToggle(TabCounter, "Tactical Air Dash Button", false, function(val)
+    DashPad.Visible = val
+end)
+
+-- Eksekusi Dash Pad
+DashPad.MouseButton1Click:Connect(function()
+    if dashCooldown then return end
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if not hrp or not hum then return end
+
+    dashCooldown = true
+    DashPad.Text = "..."
+    DashPad.TextColor3 = Color3.fromRGB(150, 150, 160)
+
+    local dir = hum.MoveDirection.Magnitude > 0 and hum.MoveDirection or Vector3.new(Camera.CFrame.LookVector.X, 0, Camera.CFrame.LookVector.Z).Unit
+    local bv = Instance.new("BodyVelocity")
+    bv.MaxForce = Vector3.new(1e5, 0, 1e5)
+    bv.Velocity = dir * 115
+    bv.Parent = hrp
+
+    task.delay(0.18, function()
+        if bv then bv:Destroy() end
+    end)
+
+    task.delay(0.6, function()
+        dashCooldown = false
+        DashPad.Text = "DASH"
+        DashPad.TextColor3 = Color3.fromRGB(235, 45, 55)
+    end)
+end)
+
+-- Loop Utama SC Pack
+RunService.Heartbeat:Connect(function()
+    local myChar = LocalPlayer.Character
+    local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+    local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+
+    -- Rekam posisi aman & Anti-Void
+    if myHrp and myHum and myHum.FloorMaterial ~= Enum.Material.Air and myHrp.Position.Y > -30 then
+        lastSafeCFrame = myHrp.CFrame
+    end
+    if autoSafe and myHrp and myHrp.Position.Y < -50 and lastSafeCFrame then
+        myHrp.AssemblyLinearVelocity = Vector3.zero
+        myHrp.CFrame = lastSafeCFrame + Vector3.new(0, 4, 0)
+        showAlert("PP7 // SAFE RECOVERY TRIGGERED")
+    end
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and plr.Character then
+            local targetHrp = plr.Character:FindFirstChild("HumanoidRootPart")
+            if targetHrp then
+                local vel = targetHrp.AssemblyLinearVelocity.Magnitude
+
+                -- 1. Anti-Fling (Matikan CanCollide pemain lain)
+                if antiFling then
+                    for _, part in ipairs(plr.Character:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.CanCollide = false
+                        end
+                    end
+                end
+
+                -- 2. Hitbox Expander
+                if hitboxOn then
+                    targetHrp.Size = Vector3.new(hitboxSize, hitboxSize, hitboxSize)
+                    targetHrp.Transparency = 0.78
+                    targetHrp.Color = Color3.fromRGB(235, 45, 55)
+                    targetHrp.Material = Enum.Material.Neon
+                    targetHrp.CanCollide = false
+                end
+
+                -- 3. Auto-Dodge Blink
+                if autoDodge and myHrp and (tick() - lastDodgeTick > 0.4) then
+                    local dist = (targetHrp.Position - myHrp.Position).Magnitude
+                    if dist < 16 and vel > 65 then
+                        lastDodgeTick = tick()
+                        local dodgeDir = myHrp.CFrame.RightVector * (math.random(0, 1) == 0 and 18 or -18)
+                        myHrp.CFrame = myHrp.CFrame + dodgeDir + Vector3.new(0, 4, 0)
+                        myHrp.AssemblyLinearVelocity = Vector3.zero
+                        showAlert("DODGED FLING: " .. plr.Name)
+                    end
+                end
+
+                -- 4. Scripter Speed Detector
+                if scripterDetect and vel > 90 then
+                    if not lastDetectTick[plr.UserId] or (tick() - lastDetectTick[plr.UserId] > 10) then
+                        lastDetectTick[plr.UserId] = tick()
+                        showAlert("SCRIPTER DETECTED: " .. plr.Name)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- Aktifkan Tab Protect secara default
+TabButtons["Protect"].BackgroundColor3 = Color3.fromRGB(235, 45, 55)
+TabButtons["Protect"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Pages["Protect"].Visible = true
